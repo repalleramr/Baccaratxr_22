@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <title>Baccarat Tracker V16</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <main class="content">
+      <section id="tab-play" class="tab active">
+        <header class="topbar play-only">
+          <div class="big-result" id="bigResult">15000</div>
+          <div class="mini-stats">
+            <div><span>P Step:</span><strong id="pStep">1</strong></div>
+            <div><span>P Active:</span><strong id="pActive">0</strong></div>
+            <div><span>P Bet:</span><strong id="pBet">0</strong></div>
+            <div><span>B Step:</span><strong id="bStep">1</strong></div>
+            <div><span>B Active:</span><strong id="bActive">0</strong></div>
+            <div><span>B Bet:</span><strong id="bBet">0</strong></div>
+          </div>
+          <div class="target" id="targetMsg"></div>
+        </header>
+
+        <div id="sharedPads" class="shared-pads play-only">
+          <section class="pad-section">
+            <h2>Player</h2>
+            <div class="grid" id="playerPad"></div>
+          </section>
+          <section class="pad-section">
+            <h2>Banker</h2>
+            <div class="grid" id="bankerPad"></div>
+          </section>
+        </div>
+        <section class="card">
+          <div class="line"><strong>Last Round:</strong><span id="lastRound">—</span></div>
+          <div class="line"><strong>Last 3 Rounds:</strong><span id="lastThree">—</span></div>
+          <div class="line"><strong>Profit This Shoe:</strong><span id="profitThisShoe">0</span></div>
+          <div class="line"><strong>Target Progress:</strong><span id="targetProgress">0%</span></div>
+          <div class="line"><strong>Next exposure:</strong><span id="nextExposure">0</span></div>
+          <div class="line"><strong>Exposure status:</strong><span id="playRisk">SAFE</span></div>
+        </section>
+
+
+        <section class="card">
+          <div class="line"><strong>Next bet (Player):</strong></div>
+          <div id="nextPlayer" class="bet-lines">—</div>
+          <div class="line"><strong>Next bet (Banker):</strong></div>
+          <div id="nextBanker" class="bet-lines">—</div>
+          <div class="line total"><strong>Total next bet (both sides):</strong> <span id="nextTotal">0</span></div>
+        </section>
+
+        <section class="actions three">
+          <button class="danger" id="undoBtn">UNDO LAST</button>
+          <button class="muted" id="clearBtn">CLEAR SHOE</button>
+          <button class="blue" id="newShoeBtn">NEW SHOE</button>
+        </section>
+      </section>
+
+      <section id="tab-board" class="tab"><h2 class="tab-title">Board</h2>
+        <section class="card">
+          <div class="line"><strong>Player active numbers:</strong><span id="playerActiveWarn">0</span></div>
+          <div class="line"><strong>Banker active numbers:</strong><span id="bankerActiveWarn">0</span></div>
+          <div class="note">Green = active, grey = inactive, dark grey = excluded.</div>
+        </section>
+        <section class="card">
+          <h3>Player Numbers</h3>
+          <div id="playerBoardGrid" class="num-grid"></div>
+        </section>
+        <section class="card">
+          <h3>Banker Numbers</h3>
+          <div id="bankerBoardGrid" class="num-grid"></div>
+        </section>
+      </section>
+
+      <section id="tab-history" class="tab"><h2 class="tab-title">History</h2>
+        <section class="card">
+          <h3>History</h3>
+          <div id="historyTable" class="table-wrap"></div>
+        </section>
+        <section class="actions stacked">
+          <button class="muted" id="saveResults">SAVE RESULTS</button>
+          <button class="blue" id="importResultsBtn">IMPORT RESULTS</button>
+          <button class="blue" id="exportReport">EXPORT REPORT CSV</button>
+          <input type="file" id="importResultsFile" accept=".json,.csv" hidden>
+        </section>
+      </section>
+
+      <section id="tab-settings" class="tab"><h2 class="tab-title">Settings</h2>
+        <section class="card">
+          <h3>Settings</h3>
+          <label>Starting bankroll
+            <input id="startBankroll" type="number" value="30000">
+          </label>
+          <div class="two-col">
+            <label>Target %
+              <input id="targetPercent" type="number" value="35">
+            </label>
+            <label>Target amount
+              <input id="targetAmount" type="number" value="10500">
+            </label>
+          </div>
+          <label class="check"><input id="keepTarget" type="checkbox" checked> Keep same target every shoe</label>
+          <label class="check"><input id="autoStop" type="checkbox"> Stop betting when target reached</label>
+          <label class="check"><input id="autoStop" type="checkbox"> Stop betting when target reached</label>
+          <div class="two-col">
+            <label>Min bet
+              <input id="minBet" type="number" value="100">
+            </label>
+            <label>Max bet
+              <input id="maxBet" type="number" value="3000">
+            </label>
+          </div>
+          <div class="two-col">
+            <label>Multiple of
+              <input id="betMultiple" type="number" value="100">
+            </label>
+            <label>Profit per number target
+              <input id="profitTarget" type="number" value="500">
+            </label>
+          </div>
+          <div class="actions two">
+            <button class="muted" id="applySettings">APPLY SETTINGS</button>
+            <button class="muted" id="generateLadder">AUTO GENERATE LADDER</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="tab-analytics" class="tab"><h2 class="tab-title">Analytics</h2>
+        <section class="card">
+          <h3>Safety Summary</h3>
+          <div class="line"><strong>Hands:</strong><span id="handsCount">0</span></div>
+          <div class="line"><strong>Player repeats (wins):</strong><span id="playerRepeats">0</span></div>
+          <div class="line"><strong>Banker repeats (wins):</strong><span id="bankerRepeats">0</span></div>
+          <div class="line"><strong>Current shoe profit:</strong><span id="shoeProfit">0</span></div>
+          <div class="line"><strong>Safe bankroll now:</strong><span id="safeNow">0</span></div>
+          <div class="line"><strong>Safe bankroll 3 rounds:</strong><span id="safe3">0</span></div>
+          <div class="line"><strong>Locked profit now:</strong><span id="lockedProfit">0</span></div>
+          <div class="line"><strong>Risk status:</strong><span id="riskStatus">SAFE</span></div>
+          <div class="line"><strong>Suggested bankroll next shoe:</strong><span id="nextShoeSuggestion">0</span></div>
+          <div class="note">Suggested bankroll next shoe = starting bankroll + 3-round exposure buffer for the same pattern.</div>
+        </section>
+        <section class="card">
+          <h3>Session Stats</h3>
+          <div class="line"><strong>Shoes played:</strong><span id="shoesPlayed">0</span></div>
+          <div class="line"><strong>Total profit today:</strong><span id="profitToday">0</span></div>
+          <div class="line"><strong>Average profit per shoe:</strong><span id="avgProfitShoe">0</span></div>
+          <div class="line"><strong>Largest drawdown:</strong><span id="largestDrawdown">0</span></div>
+          <div class="line"><strong>Largest win:</strong><span id="largestWin">0</span></div>
+        </section>
+        <section class="card">
+          <h3>Session Stats</h3>
+          <div class="line"><strong>Shoes played:</strong><span id="shoesPlayed">0</span></div>
+          <div class="line"><strong>Total profit today:</strong><span id="profitToday">0</span></div>
+          <div class="line"><strong>Average profit per shoe:</strong><span id="avgProfitShoe">0</span></div>
+          <div class="line"><strong>Largest drawdown:</strong><span id="largestDrawdown">0</span></div>
+          <div class="line"><strong>Largest win:</strong><span id="largestWin">0</span></div>
+        </section>
+        <section class="card">
+          <h3>Stats</h3>
+          <div class="note">Waiting hands = hands since the number last appeared.</div>
+          <div id="analyticsTable" class="table-wrap"></div>
+        </section>
+        <section class="card">
+          <h3>Player Heatmap</h3>
+          <div id="playerHeatmap" class="heat-grid"></div>
+        </section>
+        <section class="card">
+          <h3>Banker Heatmap</h3>
+          <div id="bankerHeatmap" class="heat-grid"></div>
+        </section>
+        <section class="card">
+          <h3>Hot / Cold Predictor</h3>
+          <div id="predictorPanel" class="table-wrap"></div>
+        </section>
+      </section>
+
+      <section id="tab-ladder" class="tab"><h2 class="tab-title">Ladder</h2>
+        <section class="card">
+          <h3>Ladder</h3>
+          <div id="ladderList" class="ladder-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <nav class="tabs">
+      <button data-tab="play" class="navbtn active">Play</button>
+      <button data-tab="board" class="navbtn">Board</button>
+      <button data-tab="history" class="navbtn">History</button>
+      <button data-tab="settings" class="navbtn">Settings</button>
+      <button data-tab="analytics" class="navbtn">Analytics</button>
+      <button data-tab="ladder" class="navbtn">Ladder</button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
